@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xojayinmi yoki qul? Bolaga texnologiyalar ustidan nazoratni qanday qaytarish mumkin — Стержень</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#18150f; --bg2:#211d16; --bg3:#2a2419; --amber:#c8902a;
+    --amber-dim:#9a6b1a; --amber-glow:#e8b050; --text:#ede8df;
+    --text-mid:#b8b0a0; --text-muted:#7a7268; --border:rgba(200,144,42,0.18);
+    --border-subtle:rgba(255,255,255,0.06); --serif:'Playfair Display',Georgia,serif;
+    --body:'Lora',Georgia,serif; --ui:'Inter',system-ui,sans-serif; --max:720px;
+  }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:var(--body); font-size:17px; line-height:1.82; -webkit-font-smoothing:antialiased; }
+  #progress { position:fixed; top:0; left:0; height:2px; background:var(--amber); width:0%; z-index:100; transition:width 0.1s linear; }
+  nav { position:fixed; top:0; left:0; right:0; background:rgba(24,21,15,0.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border-subtle); z-index:90; padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:52px; }
+  .nav-logo { font-family:var(--serif); font-size:17px; color:var(--amber); letter-spacing:0.04em; text-decoration:none; }
+  .nav-badge { font-family:var(--ui); font-size:11px; color:var(--text-muted); border:1px solid var(--border); padding:3px 10px; border-radius:20px; letter-spacing:0.06em; text-transform:uppercase; }
+  .wrap { max-width:var(--max); margin:0 auto; padding:0 2rem; }
+  .platform-intro { margin-top:80px; padding:1.5rem 2rem; background:var(--bg2); border:1px solid var(--border); border-radius:12px; position:relative; overflow:hidden; }
+  .platform-intro::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--amber); border-radius:2px 0 0 2px; }
+  .platform-intro p { font-family:var(--ui); font-size:14px; color:var(--text-mid); line-height:1.65; margin-bottom:0.5rem; }
+  .platform-intro p:last-child { margin-bottom:0; }
+  .platform-intro strong { color:var(--amber-glow); font-weight:500; }
+  .wip-tag { display:inline-block; font-family:var(--ui); font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber); border:1px solid var(--amber-dim); padding:1px 8px; border-radius:4px; margin-left:6px; vertical-align:middle; opacity:0.8; }
+  .hero { padding:5rem 0 3rem; border-bottom:1px solid var(--border-subtle); }
+  .hero-section { font-family:var(--ui); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--amber); margin-bottom:1.5rem; }
+  h1 { font-family:var(--serif); font-size:clamp(2rem,5vw,3rem); font-weight:600; line-height:1.2; color:var(--text); margin-bottom:1rem; }
+  .hero-sub { font-family:var(--body); font-style:italic; font-size:18px; color:var(--text-mid); margin-bottom:2rem; }
+  .hero-meta { display:flex; gap:1.5rem; align-items:center; flex-wrap:wrap; }
+  .hero-meta span { font-family:var(--ui); font-size:13px; color:var(--text-muted); }
+  .dot { color:var(--border); }
+  .prose { padding:3rem 0; }
+  .prose p { margin-bottom:1.4rem; color:var(--text); }
+  .prose h2 { font-family:var(--serif); font-size:1.55rem; font-weight:600; color:var(--text); margin:3.5rem 0 1.2rem; line-height:1.3; }
+  .prose strong { color:var(--amber-glow); font-weight:500; }
+  .sci { margin:2rem 0; padding:1.25rem 1.5rem; background:var(--bg2); border-left:3px solid var(--amber); border-radius:0 8px 8px 0; }
+  .sci p { font-size:15px; color:var(--text-mid); margin-bottom:0; line-height:1.7; }
+  .sci-label { font-family:var(--ui); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--amber); margin-bottom:0.4rem; }
+  .tools-header { text-align:center; padding:3rem 0 2rem; border-top:1px solid var(--border-subtle); }
+  .tools-header h2 { font-family:var(--serif); font-size:clamp(1.6rem,4vw,2.2rem); font-weight:600; color:var(--text); line-height:1.3; }
+  .tool { margin:2.5rem 0; padding:2rem; background:var(--bg2); border:1px solid var(--border-subtle); border-radius:14px; position:relative; transition:border-color 0.25s; }
+  .tool:hover { border-color:var(--border); }
+  .tool-num { position:absolute; top:-1px; right:1.5rem; font-family:var(--serif); font-size:4rem; font-weight:600; color:var(--bg3); line-height:1; user-select:none; }
+  .tool-title { font-family:var(--serif); font-size:1.2rem; font-weight:600; color:var(--amber-glow); margin-bottom:1rem; line-height:1.3; padding-right:3rem; }
+  .tool p { font-size:16px; color:var(--text-mid); line-height:1.8; margin-bottom:0.9rem; }
+  .tool p:last-child { margin-bottom:0; }
+  .tool strong { color:var(--text); font-weight:500; }
+  .conclusion { padding:3rem 0; border-top:1px solid var(--border-subtle); }
+  .conclusion h2 { font-family:var(--serif); font-size:1.55rem; font-weight:600; color:var(--text); margin-bottom:1.4rem; }
+  .conclusion p { margin-bottom:1.2rem; color:var(--text-mid); }
+  .conclusion p:last-child { margin-bottom:0; }
+  .final-line { margin-top:2.5rem; padding:1.5rem 2rem; background:var(--bg2); border:1px solid var(--border); border-radius:12px; text-align:center; }
+  .final-line p { font-family:var(--serif); font-style:italic; font-size:1.1rem; color:var(--text); line-height:1.6; margin-bottom:0; }
+  .sources { padding:2.5rem 0; border-top:1px solid var(--border-subtle); }
+  .sources h3 { font-family:var(--ui); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:1.2rem; }
+  .source-item { display:flex; gap:1rem; padding:0.75rem 0; border-bottom:1px solid var(--border-subtle); align-items:flex-start; }
+  .source-item:last-child { border-bottom:none; }
+  .source-num { font-family:var(--ui); font-size:12px; color:var(--amber); min-width:20px; padding-top:2px; font-weight:500; }
+  .source-text { font-family:var(--ui); font-size:13px; color:var(--text-muted); line-height:1.6; }
+  .source-text a { color:var(--amber); text-decoration:none; word-break:break-all; }
+  .source-text a:hover { color:var(--amber-glow); text-decoration:underline; }
+  footer { padding:2rem; text-align:center; border-top:1px solid var(--border-subtle); }
+  footer p { font-family:var(--ui); font-size:12px; color:var(--text-muted); letter-spacing:0.04em; }
+  @media (max-width:600px) { .wrap { padding:0 1.25rem; } nav { padding:0 1.25rem; } .hero { padding:4rem 0 2.5rem; } .tool { padding:1.5rem 1.25rem; } .platform-intro { padding:1.2rem 1.5rem; } }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="#" class="nav-logo">Стержень</a>
+  <span class="nav-badge">Maqolalar</span>
+</nav>
+<div class="wrap">
+  <div class="platform-intro">
+    <p><strong>Стержень</strong> <span class="wip-tag">ishlab chiqilmoqda</span> — farzandining haqiqiy qadriyatlar bilan ulg‘ayishiga, texnologiyalarning quliga emas, balki ulardan ongli foydalanuvchiga aylanishiga va XXI asrda zarur bo‘ladigan ko‘nikmalarni rivojlantirishiga yordam berishni istaydigan ota-onalar uchun platforma.</p>
+    <p>Qadriyatlar haqidagi audio-ibratli hikoyalar, bolalar miyasi qanday ishlashi haqida maqolalar, birgalikda yechiladigan boshqotirmalar, oilaviy mashg‘ulotlar va suhbat uchun o‘yinlar — barchasi bir joyda, reklama va obunalarsiz. «Стержень» farzandingiz bilan oflayn, mazmunli va chinakam vaqt o‘tkazishga yordam beradi.</p>
+  </div>
+  <div class="hero">
+    <div class="hero-section">Maqola · Texnologiyalar</div>
+    <h1>Xojayinmi yoki qul? Bolaga texnologiyalar ustidan nazoratni qanday qaytarish mumkin</h1>
+    <p class="hero-sub">Raqamli qaramlik tabiati va amalda yordam beradigan o‘nta vosita</p>
+    <div class="hero-meta">
+      <span>10 ta vosita</span><span class="dot">·</span><span>O‘qish uchun ~12 daqiqa</span><span class="dot">·</span><span>6 ta ilmiy manba</span>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Avstraliya 2024-yilda 16 yoshgacha bo‘lgan bolalar uchun ijtimoiy tarmoqlardan foydalanishni taqiqladi. AQShning bir nechta shtati o‘smirlar uchun algoritmik lentalarga qonuniy cheklovlar kiritdi. Yevropa esa platformalardan tavsiya algoritmlari qanday ishlashini oshkor qilishni talab qildi.</p>
+    <p>Turli mamlakatlar hukumatlari harakat qila boshladi. Ammo qonunlar sekin o‘zgaradi, farzandingiz esa ayni hozir ulg‘aymoqda.</p>
+    <p>Bu maqola mexanizmni tushunish haqida. Shuningdek, farzandingizga texnologiyalarning xo‘jayini bo‘lishga, ularning mahsulotiga aylanib qolmaslikka yordam beradigan o‘nta aniq vosita haqida.</p>
+
+    <h2>Bu iroda yoki tarbiya masalasi emas — nega?</h2>
+    <p>Avvalo, ota-onaga shuni aytmoqchimiz: bu farzandingiz irodasiz bo‘lgani uchun emas. Siz nimanidir e’tibordan chetda qoldirganingiz uchun ham emas.</p>
+    <p>Ijtimoiy psixolog, «Xavotirli avlod» kitobi muallifi Jonatan Haydt zamonaviy smartfonni «bolalarga yo‘naltirilgan, ommaviy iste’mol uchun yaratilgan ilk chinakam qaram qiluvchi qurilma» deb ataydi. Bu shunchaki obrazli ibora emas, balki muayyan muhandislik yechimining aniq ta’rifidir.</p>
+    <p>Platformalar neyrobiologlar va xulq-atvor psixologlaridan iborat jamoalar tomonidan bitta aniq maqsad — foydalanuvchining ilova ichida o‘tkazadigan vaqtini imkon qadar uzaytirish uchun yaratiladi. Buning uchun ular aniq neyrobiologik mexanizmdan foydalanadi.</p>
+    <p>Bu hikoyaning markazida dofamin turadi. Ko‘pchilik uni «rohatlanish molekulasi» deb o‘ylaydi. Aslida esa u — kutish va intizorlik molekulasi. Dofamin mukofot olingan paytda emas, uni kutayotgan paytda ajraladi. Eng muhim jihati: <strong>kutilmagan mukofot dofamin tizimini oldindan ma’lum bo‘lgan mukofotga qaraganda kuchliroq faollashtiradi.</strong></p>
+    <div class="sci"><div class="sci-label">Mexanizm</div><p>Aynan shuning uchun lentani varaqlash odamni o‘ziga tortadi. Miya har safar: «Balki keyingi post qiziqarli bo‘lar?» deb kutadi. Bu o‘zgaruvchan mustahkamlash deb ataladi. Xuddi o‘yin avtomatlaridagi mexanizm. TikTok, YouTube va Instagram dasturchilari buni biladi va undan ataylab foydalanadi.</p></div>
+    <p>Psixolog B. F. Skinner bu mexanizmni 1950-yillardayoq kashf etgan. Tasodifiy ravishda ozuqa olgan kalamushlar richagni holdan toyguncha bosavergan. Farzandingiz kalamush emas, ammo uning miyasi ham evolyutsiya davomida shakllangan shu tamoyillar asosida ishlaydi.</p>
+
+    <h2>Nega bolalar ayniqsa himoyasiz?</h2>
+    <p>Kattalar ham bu tuzoqqa tushadi. Ammo bolalarda vaziyat tubdan murakkabroq.</p>
+    <p>Impulslarni nazorat qilish, rejalashtirish va o‘ziga «to‘xta» deya olish uchun mas’ul bo‘lgan miya sohasi — <strong>prefrontal miya qobig‘i</strong> — taxminan 25 yoshgacha yetilib boradi. O‘n yoshli bolada bu soha hali kattalarnikidek to‘liq ishlamaydi.</p>
+    <p>«Yana bitta video» deb undaydigan dofamin tizimi esa bu yoshda allaqachon faol ishlaydi. «Bas, yetar» deyishi kerak bo‘lgan tormoz tizimi esa hali shakllanmoqda.</p>
+    <p>Bolaga «shunchaki o‘zingni qo‘lga ol» deganimizda, biz uning miyasidan hali jismonan to‘liq shakllanmagan vazifani bajarishni talab qilamiz.</p>
+    <div class="sci"><div class="sci-label">Tadqiqot · Tvenge va boshq., 2018</div><p>Psixologiya professori Jin Tvenge 500 000 kishilik tanlanmada taxminan 2012-yildan boshlab o‘smirlar orasida depressiya, xavotir va yolg‘izlik keskin oshganini qayd etgan. Aynan shu davrda smartfonlar bolalar orasida keng tarqala boshladi. Bu bog‘liqlik turli mamlakatlardagi mustaqil tadqiqotchilar tomonidan ham kuzatilgan.</p></div>
+
+    <h2>Miya bilan nima sodir bo‘ladi?</h2>
+    <p>ABCD Study — bolalar ustida o‘tkazilgan tarixdagi eng yirik neyrotasvirlash tadqiqotlaridan biri. AQSh Milliy sog‘liqni saqlash institutlari 2015-yildan beri 11 000 dan ortiq bolani kuzatib kelmoqda.</p>
+    <p>Dastlabki ma’lumotlarga ko‘ra, kuniga 7 soatdan ortiq ekran qarshisida bo‘ladigan bolalarda diqqat va qaror qabul qilish uchun mas’ul miya sohalaridagi kulrang modda hajmi tengdoshlariga nisbatan statistik jihatdan kamroq bo‘lishi mumkin.</p>
+    <p>Muhim izoh: bu sabab-oqibat isbotlangani emas, balki o‘zaro bog‘liqlikdir. Ammo 11 000 bolada kuzatilgan bunday bog‘liqlikni e’tiborsiz qoldirib bo‘lmaydi. Ayniqsa, ta’sir mexanizmi neyrobiologik darajada tushunarli bo‘lsa.</p>
+    <p>Tez va uzluksiz stimullarga boy raqamli muhit diqqatning muayyan turini — yangi stimulga avtomatik javob qaytarishni — mashq qildiradi. Shu bilan birga, diqqatni ongli ravishda bir joyda ushlab turish qobiliyatini asta-sekin susaytirishi mumkin. Holbuki, bu qobiliyat o‘qish, chuqur suhbat va har qanday murakkab ish uchun zarur.</p>
+    <div class="sci"><div class="sci-label">Tadqiqot · Uord va boshq., 2017</div><p>Telefon stol ustida ekranini pastga qaratib qo‘yilganda ham, cho‘ntakda turganda ham kognitiv imkoniyatlar pasayishi kuzatilgan. Qurilmaning yaqin atrofda ekanini bilishning o‘zi diqqat resursini sarflaydi. Eng samarali yechim — telefonni boshqa xonaga qo‘yish.</p></div>
+
+    <h2>Nega «telefonni shunchaki olib qo‘yish» yordam bermaydi?</h2>
+    <p>Buni ko‘plab ota-onalar sinab ko‘rgan. Natija odatda bir xil: dastlabki bir-ikki hafta bola jahldor bo‘ladi, hayoti tugagandek gapiradi, o‘zini nima bilan band qilishni bilmaydi. Ota-ona bunga chiday olmay, telefonni qaytarib beradi.</p>
+    <p>Bu irodaning zaifligi emas — neyrokimyo shunday ishlaydi. Bu na sizning, na farzandingizning aybi.</p>
+    <p>Tez dofamin manbai olib qo‘yilganda, dofamin tizimida vaqtinchalik tanqislik yuzaga kelishi mumkin. Bu dofamin mexanizmiga ta’sir qiladigan moddani iste’mol qilish to‘xtatilgandagi jarayonlarga qiyoslanadi. Bu — fiziologiya.</p>
+    <p>Miya odatiy stimullarga sezgirligini tiklay boshlashi uchun vaqt kerak. Jonli suhbat, sport, o‘yin va kitob yana qiziq tuyula boshlashi uchun ham vaqt zarur.</p>
+    <p>Shuning uchun taqiqning o‘zi emas, uning o‘rnini bosadigan mashg‘ulotlar muhim. Miya bo‘shliqni yoqtirmaydi. U o‘z ehtiyojlarini qondiradigan, ammo jonli faoliyat orqali beriladigan yangi muhitga muhtoj.</p>
+
+    <h2>Maqsad: raqamli voz kechish emas, raqamli savodxonlik</h2>
+    <p>Texnologiyalar hech qayerga yo‘qolmaydi. TikTok yopilib ketmaydi. Ularni butunlay taqiqlash yechim emas, faqat muammoni ortga surishdir. Chunki bola ertami-kechmi texnologiyalar olamiga kiradi. Savol shundaki: ularni boshqarish vositalari bolada bo‘ladimi yoki texnologiyalar uni boshqaradimi?</p>
+    <p>Maqsad — farzandingiz texnologiyalardan ongli foydalanuvchiga aylanishi. Qachon yoqish, qachon o‘chirishni o‘zi tanlay olishi. Platformalar uning diqqati va kayfiyatiga qanday ta’sir qilishini tushunishi. Cheksiz lentadan ko‘ra qiziqarliroq haqiqiy hayoti bo‘lishi.</p>
+  </div>
+
+  <div class="tools-header"><h2>Farzandingiz texnologiyalar xo‘jayiniga aylanishi uchun 10 ta vosita</h2></div>
+
+  <div class="tool"><div class="tool-num">01</div><div class="tool-title">Mexanizmni tushuntiring</div>
+    <p>Bu barcha vositalar ichida eng kam baholanadigani.</p>
+    <p>Ko‘pchilik ota-onalar «telefon zararli» deydi, ammo nima uchunligini tushuntirmaydi. Vaholanki, 9–12 yoshli bolalar neyrobiologiyaning sodda tushuntirilgan asoslarini anglay oladi.</p>
+    <p>Dofamin haqida gapirib bering. TikTok qanday qilib odamni to‘xtamasdan tomosha qilishga undash uchun ataylab yaratilgani haqida tushuntiring. Bu bepul va cho‘ntakda olib yuriladigan o‘yin avtomatlari mexanizmiga o‘xshashini ayting. Bola o‘zi bilan manipulyatsiya qilinayotganini tushunsa, platformaga munosabati o‘zgaradi: «Yana ko‘rgim kelyapti» degan fikr o‘rniga «Qiziq, ular buni qanday qilishyapti?» degan savol paydo bo‘ladi.</p>
+    <p><strong>Mexanizmni bilish — uni nazorat qilish sari birinchi qadam.</strong> Hech bir platforma foydalanuvchining uning qanday ishlashini tushunishini istamaydi. Buning o‘ziyoq bolaga tushuntirish uchun yaxshi sabab.</p>
+  </div>
+  <div class="tool"><div class="tool-num">02</div><div class="tool-title">Dars paytida telefonni boshqa xonaga qo‘ying</div>
+    <p>Uord va hamkasblarining 2017-yildagi tadqiqoti shuni ko‘rsatgan: telefon stol ustida yoki cho‘ntakda turganida ham aqliy imkoniyatlar birdek pasayishi mumkin. Qurilmaning yonimizda ekanini bilishning o‘zi diqqat resursini tortib oladi.</p>
+    <p><strong>Eng samarali yo‘l — telefonni boshqa xonaga qo‘yish.</strong></p>
+    <p>Buni jazo sifatida ko‘rsatmang. Mexanizmni tushuntiring. Nima uchun bunday qilinayotganini tushungan bola qoidaga shunchaki taqiqlangan bola kabi emas, boshqacha munosabatda bo‘ladi.</p>
+  </div>
+  <div class="tool"><div class="tool-num">03</div><div class="tool-title">Oilaviy texnologiyalar kelishuvini tuzing</div>
+    <p>Bola yaratishda o‘zi qatnashgan qoidalarga amal qiladi. Yuqoridan turib buyurilgan qoidalarni esa chetlab o‘tishga urinadi.</p>
+    <p>Birga o‘tirib muhokama qiling: telefon qachon umumiy xonada turadi, yotoqxonaga olib kirish mumkinmi, qachon o‘chiriladi? Bolaga ham o‘z fikrini bildirish imkonini bering. Taklif qilsin, kelishsin. Bola o‘zi imzolagan kelishuv oddiy buyruqdan mutlaqo farq qiladi.</p>
+    <p><strong>Muhim jihat:</strong> siz ham kelishuvga amal qilasiz. «Kechki ovqat paytida telefon ishlatilmaydi» qoidasi hammaga tegishli. Bolalar hamma narsani payqaydi.</p>
+  </div>
+  <div class="tool"><div class="tool-num">04</div><div class="tool-title">Tez dofamin o‘rnini bosadigan mashg‘ulot toping, lekin uni butunlay yo‘q qilmang</div>
+    <p>O‘rnini bosadigan mashg‘ulotsiz taqiq ishlamaydi. Miya bo‘shliqni yoqtirmaydi.</p>
+    <p>Vazifa — miyaga xuddi shunday qiziqish va intizorlik beradigan, ammo jonli tajriba va shaxsiy harakat orqali amalga oshadigan mashg‘ulotlarni topish. Jamoaviy sportdagi kutilmagan vaziyatlar o‘zgaruvchan mustahkamlashni yuzaga keltiradi. Natijasi oldindan noma’lum stol o‘yinlari ham shunday. Yangi retsept, notanish joyga sayohat — intizorlik uyg‘otadigan har qanday tajriba foydali.</p>
+    <p><strong>Farq juda muhim:</strong> o‘z kuchi bilan erishilgan natijadan keladigan dofamin «Men buni o‘zim uddaladim» degan neyron yo‘lni mustahkamlaydi. Lentani tinimsiz varaqlashdan keladigan dofamin esa bunday emas. Birinchisi o‘ziga ishonchni oshiradi. Ikkinchisi qaramlikni kuchaytirishi mumkin.</p>
+  </div>
+  <div class="tool"><div class="tool-num">05</div><div class="tool-title">Zerikish uchun ham vaqt qoldiring</div>
+    <p>Bola zeriksa, birinchi xayolimiz unga telefon berish bo‘ladi. Tushunarli: bolaning zerikishi butun oila uchun sinov.</p>
+    <p>Ammo neyrofan boshqacha fikrni ko‘rsatadi: zerikish miyaning passiv rejim tarmog‘ini faollashtiradi. Aynan shu holatda tasavvur, ijodiy fikrlash va vaqtni mustaqil tashkil qilish qobiliyati rivojlanadi.</p>
+    <p>Har kuni ekranlarsiz va oldindan rejalashtirilmagan mashg‘ulotlarsiz vaqt bo‘lishi kerak. Dastlab bola zerikayotganidan shikoyat qiladi. <strong>Taxminan bir haftadan keyin miya mustaqil ravishda yangi g‘oyalar ishlab chiqara boshlaydi</strong> — haqiqiy rivojlanish aynan shunda boshlanadi.</p>
+  </div>
+  <div class="tool"><div class="tool-num">06</div><div class="tool-title">Telefon boladan oldin «uxlasin»</div>
+    <p>Ekranning ko‘k nuri melatonin ajralishini susaytiradi va biologik soatni kechiktiradi. Bola kechroq uxlaydi, uyqusi ham sifatsizroq bo‘lishi mumkin. Aynan uyqu vaqtida xotira mustahkamlanadi — miya kun davomida o‘rganganlarini qayta ishlaydi va saqlaydi.</p>
+    <p>Oddiy qoida: uyqudan bir soat oldin telefon umumiy joyda quvvatlashga qo‘yiladi. Yotoqxonada emas.</p>
+    <p><strong>Pediatrlar tavsiyasi:</strong> 6–12 yoshli bolalar uchun 9–12 soat, 13–18 yoshli o‘smirlar uchun 8–10 soat uyqu. Yotoqxonadagi ekranlar muntazam ravishda shu vaqtni qisqartiradi.</p>
+  </div>
+  <div class="tool"><div class="tool-num">07</div><div class="tool-title">Intizorlik uyg‘otadigan oilaviy an’analarni yarating</div>
+    <p>Butun hafta davomida intiqlik bilan kutiladigan oilaviy an’ana telefon uchun jiddiy raqib bo‘la oladi. Ko‘pincha esa g‘olib ham bo‘ladi.</p>
+    <p>Har hafta yangi joyga boring: har shanba boshqa mahalla, boshqa bog‘ yoki boshqa qahvaxona. Birgalikda yangi taom tayyorlang, natijani tajriba va ovoz berish orqali tanlang. Oilaviy «Iste’dodlar kechasi»ni o‘tkazing: har kim bittadan narsa tayyorlasin — she’r, fokus yoki hikoya.</p>
+    <p><strong>Bu mexanizm uch darajada ishlaydi:</strong> hafta davomida kutilayotgan voqea sog‘lom intizorlikni uyg‘otadi, jonli muloqot stressni kamaytirib, yaqinlik hissini kuchaytiradi, birgalikdagi yorqin voqea esa xotirada uzoq saqlanadi. Uchta neyron tizim — bitta oilaviy an’ana.</p>
+  </div>
+  <div class="tool"><div class="tool-num">08</div><div class="tool-title">Platformalarga tanqidiy qarashni o‘rgating</div>
+    <p>Media savodxonlik — bu ko‘nikma. Uni mashq qilish orqali rivojlantirish mumkin.</p>
+    <p>Birga kuzating: videodagi reklama qanday joylashtirilgan, algoritm keyingi videoni qanday tanlaydi, nega roliklar juda qisqa? Savollar bering: sen buni tomosha qilganingda kim pul topadi? Platforma senda qanday tuyg‘u uyg‘otmoqchi? Qancha vaqtdan beri tomosha qilyapsan va shuncha vaqt sarflashni rejalashtirganmiding?</p>
+    <p>Bu savollarni bera oladigan bola endi passiv iste’molchi emas. <strong>U kuzatuvchiga aylanadi. Kuzatuvchi esa o‘z diqqatini boshqacha boshqaradi.</strong></p>
+  </div>
+  <div class="tool"><div class="tool-num">09</div><div class="tool-title">Jismoniy faollik — eng kam baholanadigan himoya</div>
+    <p>Muntazam jismoniy mashqlar miya uchun hech bir ilova bera olmaydigan foydani beradi: gipokampda yangi neyronlar hosil bo‘lishini rag‘batlantiradi, kortizol miqdorini kamaytiradi va impulslarni nazorat qilish uchun mas’ul prefrontal miya qobig‘i faoliyatini qo‘llab-quvvatlaydi.</p>
+    <p>Mashqdan keyin BDNF oqsili ajraladi. Neyrobiologlar uni «miya uchun o‘g‘it» deb atashadi. Diqqat bir necha soatga yaxshilanishi, ekranga intilish esa kamayishi mumkin.</p>
+    <p>ABCD Study ma’lumotlari jismoniy faollik bilan o‘qishdagi muvaffaqiyat, hissiy barqarorlik va prefrontal miya qobig‘i hajmi o‘rtasida bog‘liqlik borligini ko‘rsatadi. <strong>Haftasiga 3–4 marta, 45 daqiqadan — istalgan jismoniy faollik.</strong> Qaysi mashg‘ulot ekani muhim emas, muntazamlik muhim.</p>
+  </div>
+  <div class="tool"><div class="tool-num">10</div><div class="tool-title">O‘zingiz munosib namuna bo‘ling</div>
+    <p>Bu eng qiyin vosita. Va eng muhimi.</p>
+    <p>Bolalar aytilgan gaplardan ko‘ra ko‘rganlariga ko‘proq taqlid qiladi. Agar «kechki ovqat paytida telefon ishlatilmaydi» degan qoida bo‘lsa-yu, farzandingiz gapirayotganida o‘zingiz ekranga qarasangiz, qolgan barcha gaplarning ma’nosi yo‘qoladi.</p>
+    <p>Tadqiqotlar shuni ko‘rsatadiki, farzandi bilan muloqot paytida telefoniga tez-tez chalg‘iydigan ota-onalarning bolalarida xulq-atvor muammolari ko‘proq uchrashi va oilaviy munosabatlar sifati pastroq baholanishi mumkin.</p>
+    <p>Telefonni ataylab chetga qo‘yishingizni ko‘rsating. «Keyinroq javob beraman», deb ayting. Lentani varaqlash o‘rniga jonli suhbatni tanlang. <strong>Bu so‘z bilan tushuntirish shart bo‘lmagan saboq. Uni shunchaki ko‘rish mumkin.</strong></p>
+  </div>
+
+  <div class="conclusion">
+    <h2>Xulosa o‘rnida</h2>
+    <p>Qonunlar va tartibga solish tashabbuslari muhim. Ammo ular har doim texnologiyalardan ortda qoladi.</p>
+    <p>Siz esa hoziroq har qanday qonundan tezroq harakat qila olasiz.</p>
+    <p>Mexanizmni tushuntiring. Muhit yarating. Oilaviy an’analarni shakllantiring. O‘zingiz namuna bo‘ling.</p>
+    <p>Dofamin qanday ishlashini tushunadigan, jonli qiziqishlari va intiqlik bilan kutadigan oilaviy an’analari bor, platformalarga tanqidiy qaray oladigan bola allaqachon kerakli ko‘nikmalarga ega bo‘ladi. U texnologiyalarga qarshi emas, ulardan foydalanish va ularga o‘zini ishlatib qo‘ymaslik uchun tayyor bo‘ladi.</p>
+    <div class="final-line"><p>Muhit miyani shakllantiradi. Muhitni siz yaratasiz. Tarbiya degani ham shu.</p></div>
+  </div>
+
+  <div class="sources">
+    <h3>Manbalar</h3>
+    <div class="source-item"><span class="source-num">01</span><div class="source-text">Haydt J. «Xavotirli avlod» (2024) — <a href="https://www.anxiousgeneration.com" target="_blank" rel="noopener noreferrer">anxiousgeneration.com</a></div></div>
+    <div class="source-item"><span class="source-num">02</span><div class="source-text">Tvenge J. va boshq. — depressiya va ekran vaqti ortishi, <em>Clinical Psychological Science</em> (2018) — <a href="https://journals.sagepub.com/doi/10.1177/2167702617723376" target="_blank" rel="noopener noreferrer">journals.sagepub.com</a></div></div>
+    <div class="source-item"><span class="source-num">03</span><div class="source-text">Uord A. va boshq. — «Brain Drain», <em>Journal of the Association for Consumer Research</em> (2017) — <a href="https://www.journals.uchicago.edu/doi/10.1086/691462" target="_blank" rel="noopener noreferrer">journals.uchicago.edu</a></div></div>
+    <div class="source-item"><span class="source-num">04</span><div class="source-text">ABCD Study — AQSh Milliy sog‘liqni saqlash institutlari — <a href="https://abcdstudy.org" target="_blank" rel="noopener noreferrer">abcdstudy.org</a></div></div>
+    <div class="source-item"><span class="source-num">05</span><div class="source-text">Orben A., Przybylski E. — <em>Nature Human Behaviour</em> (2019) — <a href="https://www.nature.com/articles/s41562-018-0506-1" target="_blank" rel="noopener noreferrer">nature.com</a></div></div>
+    <div class="source-item"><span class="source-num">06</span><div class="source-text">Diamond A. — «Executive Functions», <em>Annual Review of Psychology</em> (2013) — <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4084861/" target="_blank" rel="noopener noreferrer">ncbi.nlm.nih.gov</a></div></div>
+  </div>
+</div>
+<footer><p>Стержень · Ota-onalar uchun platforma · Reklama va obunalarsiz</p></footer>
+<script>
+  const bar = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    bar.style.width = pct + '%';
+  });
+</script>
+</body>
+</html>
